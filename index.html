@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Beat Trace</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body data-theme="system">
+  <noscript>
+    <div class="noscript">Live Beat Trace needs JavaScript for real-time timing and visualization.</div>
+  </noscript>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <p class="eyebrow">Rhythm Trainer</p>
+        <h1>Live Beat Trace</h1>
+      </div>
+
+      <div class="control-row">
+        <label class="control">
+          <span>Target Mode</span>
+          <select id="modeSelect">
+            <option value="single">Single Pulse</option>
+            <option value="pattern">Pattern</option>
+            <option value="phrase">Phrase</option>
+          </select>
+        </label>
+
+        <label class="control">
+          <span>Rhythm Pattern</span>
+          <select id="patternSelect"></select>
+        </label>
+
+        <label class="control">
+          <span>Time Signature</span>
+          <select id="timeSignatureSelect"></select>
+        </label>
+
+        <label class="control">
+          <span>Tempo (BPM)</span>
+          <div class="tempo-wrap">
+            <input id="tempoSlider" type="range" min="40" max="240" value="100">
+            <input id="tempoInput" type="number" min="40" max="240" step="1" value="100">
+          </div>
+        </label>
+
+        <label class="control">
+          <span>Tempo Note Value</span>
+          <select id="tempoNoteSelect">
+            <option value="whole">Whole</option>
+            <option value="half">Half</option>
+            <option value="quarter" selected>Quarter</option>
+            <option value="eighth">Eighth</option>
+            <option value="sixteenth">Sixteenth</option>
+          </select>
+        </label>
+
+        <label class="control">
+          <span>Practice Note Length</span>
+          <select id="noteLengthSelect">
+            <option value="whole">Whole</option>
+            <option value="half">Half</option>
+            <option value="quarter" selected>Quarter</option>
+            <option value="eighth">Eighth</option>
+            <option value="sixteenth">Sixteenth</option>
+          </select>
+        </label>
+
+        <label class="control check-control">
+          <input id="loopToggle" type="checkbox" checked>
+          <span>Loop</span>
+        </label>
+
+        <label class="control check-control">
+          <input id="audibleToggle" type="checkbox" checked>
+          <span>Audible Playback</span>
+        </label>
+      </div>
+
+      <div class="action-row">
+        <button id="startButton" class="primary">Start</button>
+        <button id="stopButton" class="danger">Stop</button>
+        <button id="settingsToggle" class="ghost">Settings</button>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <section class="timeline-card">
+        <div class="timeline-head">
+          <p id="statusBadge" class="badge">Stopped</p>
+          <p id="theoryHint" class="theory-hint"></p>
+        </div>
+        <canvas id="timelineCanvas" aria-label="Scrolling rhythm timeline"></canvas>
+        <div class="legend">
+          <span><i class="legend-swatch swatch-target"></i>Target beat</span>
+          <span><i class="legend-swatch swatch-strong"></i>Strong beat</span>
+          <span><i class="legend-swatch swatch-hit"></i>In-time hit</span>
+          <span><i class="legend-swatch swatch-miss"></i>Early/Late/Miss</span>
+          <span><i class="legend-swatch swatch-count"></i>Count-in</span>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <p class="stat-label">Score</p>
+          <p class="stat-value" id="scoreValue">0</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">In-Time</p>
+          <p class="stat-value" id="inTimeValue">0</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Early/Late</p>
+          <p class="stat-value" id="offValue">0</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Misses</p>
+          <p class="stat-value" id="missValue">0</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Stray Hits</p>
+          <p class="stat-value" id="strayValue">0</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Avg Offset</p>
+          <p class="stat-value" id="offsetValue">0 ms</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Timing Tendency</p>
+          <p class="stat-value" id="trendValue">Balanced</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Best Streak</p>
+          <p class="stat-value" id="streakValue">0</p>
+        </article>
+      </section>
+
+      <section class="log-card">
+        <h2>Recent Feedback</h2>
+        <ul id="eventLog"></ul>
+      </section>
+    </main>
+  </div>
+
+  <div id="panelBackdrop" class="panel-backdrop" hidden></div>
+  <aside id="settingsPanel" class="settings-panel" aria-hidden="true">
+    <h2>Settings</h2>
+
+    <label class="control">
+      <span>Theme</span>
+      <select id="themeSelect">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+
+    <label class="control">
+      <span>Difficulty (Timing Window)</span>
+      <select id="difficultySelect">
+        <option value="easy">Easy (+/-120 ms)</option>
+        <option value="standard" selected>Standard (+/-80 ms)</option>
+        <option value="hard">Hard (+/-50 ms)</option>
+        <option value="expert">Expert (+/-25 ms)</option>
+      </select>
+    </label>
+
+    <label class="control">
+      <span>Rhythm Sound</span>
+      <select id="soundSelect">
+        <option value="click" selected>Click</option>
+        <option value="woodblock">Woodblock</option>
+        <option value="snare">Snare</option>
+        <option value="mute">Mute</option>
+      </select>
+    </label>
+
+    <label class="control">
+      <span>Count-in Length</span>
+      <select id="countInSelect">
+        <option value="0">Off</option>
+        <option value="1" selected>1 bar</option>
+        <option value="2">2 bars</option>
+        <option value="4">4 bars</option>
+      </select>
+    </label>
+
+    <label class="control check-control">
+      <input id="gridToggle" type="checkbox" checked>
+      <span>Show Subdivision Grid</span>
+    </label>
+
+    <label class="control check-control">
+      <input id="offsetToggle" type="checkbox" checked>
+      <span>Show Offset Labels</span>
+    </label>
+
+    <button id="settingsClose" class="primary">Close</button>
+  </aside>
+</body>
+</html>
