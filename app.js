@@ -162,8 +162,64 @@
 
   window.addEventListener("DOMContentLoaded", init);
 
+  const SETTINGS_STORAGE_KEY = "lbt-settings";
+
+  const VALID_SETTINGS = Object.freeze({
+    mode: Object.keys(PATTERN_LIBRARY),
+    timeSignature: TIME_SIGNATURES,
+    tempoNote: Object.keys(NOTE_VALUES),
+    noteLength: Object.keys(NOTE_VALUES),
+    difficulty: Object.keys(DIFFICULTIES),
+    sound: ["click", "woodblock", "snare", "mute"],
+    theme: ["system", "light", "dark"]
+  });
+
+  function saveSettings() {
+    try {
+      localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(state.settings));
+    } catch (_) {
+      /* localStorage may be unavailable (private browsing, quota exceeded) */
+    }
+  }
+
+  function loadSettings() {
+    let saved;
+    try {
+      const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
+      if (!raw) return;
+      saved = JSON.parse(raw);
+    } catch (_) {
+      return;
+    }
+    if (!saved || typeof saved !== "object") return;
+
+    for (const key of Object.keys(state.settings)) {
+      if (!(key in saved)) continue;
+      const value = saved[key];
+
+      if (key in VALID_SETTINGS) {
+        if (VALID_SETTINGS[key].includes(value)) {
+          state.settings[key] = value;
+        }
+      } else if (key === "bpm") {
+        state.settings.bpm = clampInteger(value, 40, 240, state.settings.bpm);
+      } else if (key === "countInBars") {
+        state.settings.countInBars = clampInteger(value, 0, 8, state.settings.countInBars);
+      } else if (typeof state.settings[key] === "boolean" && typeof value === "boolean") {
+        state.settings[key] = value;
+      }
+    }
+
+    // Validate patternId against the loaded mode
+    const patterns = PATTERN_LIBRARY[state.settings.mode] || PATTERN_LIBRARY.single;
+    if (!patterns.some((p) => p.id === state.settings.patternId)) {
+      state.settings.patternId = patterns[0].id;
+    }
+  }
+
   function init() {
     cacheDom();
+    loadSettings();
     populateTimeSignatures();
     populatePatternOptions();
     syncControlsFromState();
@@ -213,7 +269,7 @@
   }
 
   function populateTimeSignatures() {
-    dom.timeSignatureSelect.innerHTML = "";
+    dom.timeSignatureSelect.replaceChildren();
     for (const signature of TIME_SIGNATURES) {
       const option = document.createElement("option");
       option.value = signature;
@@ -226,7 +282,7 @@
     const mode = state.settings.mode;
     const patterns = PATTERN_LIBRARY[mode] || PATTERN_LIBRARY.single;
     const previous = state.settings.patternId;
-    dom.patternSelect.innerHTML = "";
+    dom.patternSelect.replaceChildren();
 
     for (const pattern of patterns) {
       const option = document.createElement("option");
@@ -266,11 +322,13 @@
       state.settings.mode = dom.modeSelect.value;
       populatePatternOptions();
       refreshTheoryHint();
+      saveSettings();
     });
 
     dom.patternSelect.addEventListener("change", () => {
       state.settings.patternId = dom.patternSelect.value;
       refreshTheoryHint();
+      saveSettings();
     });
 
     dom.timeSignatureSelect.addEventListener("change", onSettingChange);
@@ -317,6 +375,7 @@
     applyTheme();
     refreshTheoryHint();
     state.runtime.hudDirty = true;
+    saveSettings();
   }
 
   function readControlsToState() {
@@ -355,6 +414,9 @@
   }
 
   function parseTimeSignature(value) {
+    if (typeof value !== "string" || !/^\d+\/\d+$/.test(value)) {
+      return { beatsPerBar: 4, denominator: 4, beatUnitNote: "quarter", beatUnitWhole: NOTE_VALUES.quarter };
+    }
     const [beatsText, denominatorText] = value.split("/");
     const beatsPerBar = clampInteger(beatsText, 1, 32, 4);
     const denominator = clampInteger(denominatorText, 1, 32, 4);
@@ -766,7 +828,9 @@
     }
 
     if (context.state === "suspended") {
-      context.resume().catch(() => {});
+      context.resume().catch(() => {
+        pushFeedback("Audio could not resume — tap the page to retry", "warn");
+      });
     }
 
     const lookAheadMs = 140;
@@ -790,13 +854,16 @@
     if (!state.runtime.audioContext) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) {
+        pushFeedback("Web Audio not supported in this browser", "warn");
         return;
       }
       state.runtime.audioContext = new AudioCtx();
     }
 
     if (state.runtime.audioContext.state === "suspended") {
-      state.runtime.audioContext.resume().catch(() => {});
+      state.runtime.audioContext.resume().catch(() => {
+        pushFeedback("Audio could not resume — tap the page to retry", "warn");
+      });
     }
   }
 
@@ -940,6 +1007,14 @@
       (event) => event.timeMs >= keepAfterMs || (!event.countIn && !event.judged)
     );
     state.runtime.hitEvents = state.runtime.hitEvents.filter((event) => event.timeMs >= keepAfterMs);
+
+    const maxEvents = 500;
+    if (state.runtime.targetEvents.length > maxEvents) {
+      state.runtime.targetEvents = state.runtime.targetEvents.slice(-maxEvents);
+    }
+    if (state.runtime.hitEvents.length > maxEvents) {
+      state.runtime.hitEvents = state.runtime.hitEvents.slice(-maxEvents);
+    }
   }
 
   function onKeyDown(event) {
@@ -1267,7 +1342,7 @@
   }
 
   function renderFeedbackLog() {
-    dom.eventLog.innerHTML = "";
+    dom.eventLog.replaceChildren();
     if (!state.feedbackLog.length) {
       const item = document.createElement("li");
       item.textContent = "Start a session and press Space on each target beat.";
