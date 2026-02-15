@@ -1,0 +1,560 @@
+/* ─── Player Bar ─── */
+
+.player-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+  flex-wrap: wrap;
+}
+
+.player-select {
+  min-width: 140px;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid rgba(180, 200, 220, 0.2);
+  background: rgba(20, 30, 40, 0.5);
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.rank-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rank-badge.small {
+  padding: 0.1rem 0.35rem;
+  font-size: 0.6rem;
+}
+
+.rank-badge.tiny {
+  padding: 0.05rem 0.25rem;
+  font-size: 0.55rem;
+  vertical-align: middle;
+}
+
+.level-display {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(200, 220, 240, 0.8);
+}
+
+button.small {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+/* ─── Game Panels ─── */
+
+.game-panel {
+  max-width: 560px;
+}
+
+.game-panel.wide-panel {
+  max-width: 720px;
+  width: 90vw;
+}
+
+.panel-close-btn {
+  margin-top: 1rem;
+}
+
+.panel-input {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid rgba(180, 200, 220, 0.2);
+  border-radius: 6px;
+  background: rgba(20, 30, 40, 0.5);
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.85rem;
+  flex: 1;
+  min-width: 100px;
+}
+
+.panel-select {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid rgba(180, 200, 220, 0.2);
+  border-radius: 6px;
+  background: rgba(20, 30, 40, 0.5);
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.8rem;
+}
+
+.panel-form {
+  margin-bottom: 1.2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(180, 200, 220, 0.12);
+}
+
+.form-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: rgba(180, 200, 220, 0.5);
+  font-style: italic;
+}
+
+/* ─── Player List ─── */
+
+.player-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.player-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(30, 45, 60, 0.4);
+  font-size: 0.82rem;
+}
+
+.player-item.active {
+  background: rgba(52, 211, 124, 0.12);
+  border: 1px solid rgba(52, 211, 124, 0.25);
+}
+
+.player-avatar {
+  font-size: 1.2rem;
+}
+
+.player-name {
+  font-weight: 600;
+  min-width: 60px;
+}
+
+.player-level,
+.player-xp,
+.player-games {
+  font-size: 0.72rem;
+  color: rgba(180, 200, 220, 0.6);
+}
+
+.delete-player-btn {
+  margin-left: auto;
+  color: rgba(255, 95, 95, 0.7);
+  font-size: 0.7rem;
+}
+
+/* ─── Session Complete Modal ─── */
+
+.session-complete-content {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.score-display.big {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  margin: 0.5rem 0;
+  color: rgba(52, 211, 124, 0.95);
+}
+
+.session-details {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin: 0.8rem 0;
+  font-size: 0.85rem;
+  color: rgba(200, 220, 240, 0.7);
+}
+
+.xp-earned {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: rgba(255, 200, 50, 0.95);
+  margin: 0.6rem 0;
+}
+
+.level-up {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: rgba(255, 200, 50, 1);
+  margin: 0.5rem 0;
+  animation: pulse 0.6s ease-in-out 3;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.xp-bar-wrap {
+  position: relative;
+  height: 22px;
+  border-radius: 11px;
+  background: rgba(30, 45, 60, 0.6);
+  margin: 0.8rem 0;
+  overflow: hidden;
+}
+
+.xp-bar {
+  height: 100%;
+  border-radius: 11px;
+  background: linear-gradient(90deg, rgba(52, 211, 124, 0.7), rgba(52, 211, 124, 0.9));
+  transition: width 0.6s ease;
+}
+
+.xp-bar-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.personal-best-badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(255, 200, 50, 0.3), rgba(255, 140, 50, 0.3));
+  border: 1px solid rgba(255, 200, 50, 0.4);
+  color: rgba(255, 220, 100, 1);
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+}
+
+.new-achievements {
+  margin-top: 0.8rem;
+  text-align: left;
+}
+
+.new-achievements h3 {
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+
+.achievement-item {
+  padding: 0.3rem 0;
+  font-size: 0.8rem;
+}
+
+/* ─── Leaderboard ─── */
+
+.leaderboard-filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.lb-header,
+.lb-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 60px 60px 55px 70px;
+  gap: 0.3rem;
+  align-items: center;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.78rem;
+}
+
+.lb-header {
+  font-weight: 700;
+  color: rgba(180, 200, 220, 0.6);
+  border-bottom: 1px solid rgba(180, 200, 220, 0.12);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.lb-row {
+  border-radius: 4px;
+}
+
+.lb-row:nth-child(even) {
+  background: rgba(30, 45, 60, 0.25);
+}
+
+.lb-me {
+  background: rgba(52, 211, 124, 0.1) !important;
+  border: 1px solid rgba(52, 211, 124, 0.2);
+}
+
+.lb-rank {
+  font-weight: 700;
+  text-align: center;
+}
+
+.lb-score {
+  font-weight: 700;
+  color: rgba(52, 211, 124, 0.9);
+}
+
+/* ─── Stats Dashboard ─── */
+
+.stats-tabs {
+  display: flex;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(180, 200, 220, 0.12);
+  padding-bottom: 0.3rem;
+}
+
+.stats-tab {
+  padding: 0.35rem 0.8rem;
+  border: none;
+  background: transparent;
+  color: rgba(180, 200, 220, 0.6);
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  border-radius: 4px 4px 0 0;
+  transition: color 0.2s, background 0.2s;
+}
+
+.stats-tab:hover {
+  color: rgba(220, 240, 255, 0.8);
+}
+
+.stats-tab.active {
+  color: rgba(52, 211, 124, 0.95);
+  background: rgba(52, 211, 124, 0.08);
+  font-weight: 600;
+}
+
+.stats-tab-content {
+  display: none;
+}
+
+.stats-tab-content.active {
+  display: block;
+}
+
+.stats-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.timing-stats {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: rgba(200, 220, 240, 0.7);
+  margin-bottom: 1rem;
+}
+
+.chart-canvas {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.bests-header,
+.bests-row,
+.history-header,
+.history-row {
+  display: grid;
+  gap: 0.3rem;
+  align-items: center;
+  padding: 0.35rem 0.3rem;
+  font-size: 0.75rem;
+}
+
+.bests-header,
+.bests-row {
+  grid-template-columns: 1fr 80px 55px 55px 90px;
+}
+
+.history-header,
+.history-row {
+  grid-template-columns: 130px 1fr 55px 50px 50px 45px;
+}
+
+.bests-header,
+.history-header {
+  font-weight: 700;
+  color: rgba(180, 200, 220, 0.5);
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  border-bottom: 1px solid rgba(180, 200, 220, 0.1);
+}
+
+.bests-row:nth-child(even),
+.history-row:nth-child(even) {
+  background: rgba(30, 45, 60, 0.2);
+}
+
+/* ─── Achievements ─── */
+
+.achievements-progress {
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: rgba(200, 220, 240, 0.7);
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.5rem;
+}
+
+.achievement-card {
+  padding: 0.6rem;
+  border-radius: 8px;
+  background: rgba(30, 45, 60, 0.4);
+  text-align: center;
+  font-size: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.achievement-card.earned {
+  background: rgba(52, 211, 124, 0.08);
+  border: 1px solid rgba(52, 211, 124, 0.2);
+}
+
+.achievement-card.locked {
+  opacity: 0.4;
+}
+
+.achievement-icon {
+  font-size: 1.8rem;
+}
+
+/* ─── Challenges ─── */
+
+.challenge-card {
+  padding: 1rem;
+  border-radius: 8px;
+  background: rgba(30, 45, 60, 0.4);
+  margin-bottom: 0.8rem;
+}
+
+.challenge-card.completed {
+  background: rgba(52, 211, 124, 0.08);
+  border: 1px solid rgba(52, 211, 124, 0.2);
+}
+
+.challenge-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0.3rem 0;
+}
+
+.challenge-desc {
+  font-size: 0.85rem;
+  color: rgba(200, 220, 240, 0.7);
+}
+
+.challenge-reward {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(255, 200, 50, 0.9);
+  margin-top: 0.4rem;
+}
+
+.challenge-status {
+  font-size: 0.75rem;
+  color: rgba(180, 200, 220, 0.5);
+  margin-top: 0.3rem;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.challenge-card.completed .challenge-status {
+  color: rgba(52, 211, 124, 0.9);
+}
+
+/* ─── Toast Notifications ─── */
+
+.toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  background: rgba(30, 45, 60, 0.95);
+  border: 1px solid rgba(52, 211, 124, 0.3);
+  backdrop-filter: blur(12px);
+  color: rgba(220, 240, 255, 0.95);
+  font-size: 0.8rem;
+  max-width: 320px;
+  pointer-events: auto;
+  transform: translateX(120%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.toast.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.toast strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: rgba(52, 211, 124, 0.95);
+}
+
+/* ─── Responsive ─── */
+
+@media (max-width: 640px) {
+  .game-panel.wide-panel {
+    max-width: 100vw;
+    width: 100vw;
+  }
+
+  .lb-header,
+  .lb-row {
+    grid-template-columns: 30px 1fr 45px 45px;
+    font-size: 0.7rem;
+  }
+
+  .lb-acc,
+  .lb-diff {
+    display: none;
+  }
+
+  .achievements-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+
+  .stats-overview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bests-header,
+  .bests-row {
+    grid-template-columns: 1fr 60px 45px 45px;
+  }
+
+  .bests-header span:last-child,
+  .bests-row span:last-child {
+    display: none;
+  }
+}

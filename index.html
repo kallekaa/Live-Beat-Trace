@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Live Beat Trace</title>
   <link rel="stylesheet" href="styles.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="competitive.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body data-theme="system">
   <noscript>
@@ -17,6 +18,13 @@
       <div class="brand-block">
         <p class="eyebrow">Rhythm Trainer</p>
         <h1>Live Beat Trace</h1>
+      </div>
+
+      <div class="player-bar">
+        <select id="playerSelect" class="player-select"></select>
+        <span id="playerBadge" class="rank-badge"></span>
+        <span id="playerLevel" class="level-display"></span>
+        <button id="managePlayersBtn" class="ghost small">Players</button>
       </div>
 
       <div class="control-row">
@@ -83,6 +91,10 @@
       <div class="action-row">
         <button id="startButton" class="primary">Start</button>
         <button id="stopButton" class="danger">Stop</button>
+        <button id="leaderboardBtn" class="ghost">Leaderboard</button>
+        <button id="statsBtn" class="ghost">My Stats</button>
+        <button id="achievementsBtn" class="ghost">Achievements</button>
+        <button id="challengeBtn" class="ghost">Challenges</button>
         <button id="settingsToggle" class="ghost">Settings</button>
       </div>
     </header>
@@ -145,7 +157,10 @@
     </main>
   </div>
 
+  <!-- Shared backdrop -->
   <div id="panelBackdrop" class="panel-backdrop" hidden></div>
+
+  <!-- Settings panel (original) -->
   <aside id="settingsPanel" class="settings-panel" aria-hidden="true">
     <h2>Settings</h2>
 
@@ -200,5 +215,46 @@
 
     <button id="settingsClose" class="primary">Close</button>
   </aside>
+
+  <!-- Player Management Panel -->
+  <aside id="playerPanel" class="game-panel settings-panel" aria-hidden="true">
+    <h2>Player Management</h2>
+    <div id="playerPanelContent"></div>
+    <button class="primary panel-close-btn" onclick="this.closest('.game-panel').classList.remove('open');this.closest('.game-panel').setAttribute('aria-hidden','true');document.getElementById('panelBackdrop').hidden=true;">Close</button>
+  </aside>
+
+  <!-- Leaderboard Panel -->
+  <aside id="leaderboardPanel" class="game-panel settings-panel" aria-hidden="true">
+    <h2>Leaderboard</h2>
+    <div id="leaderboardPanelContent"></div>
+    <button class="primary panel-close-btn" onclick="this.closest('.game-panel').classList.remove('open');this.closest('.game-panel').setAttribute('aria-hidden','true');document.getElementById('panelBackdrop').hidden=true;">Close</button>
+  </aside>
+
+  <!-- Stats Dashboard Panel -->
+  <aside id="statsPanel" class="game-panel settings-panel wide-panel" aria-hidden="true">
+    <h2>My Stats</h2>
+    <div id="statsPanelContent"></div>
+    <button class="primary panel-close-btn" onclick="this.closest('.game-panel').classList.remove('open');this.closest('.game-panel').setAttribute('aria-hidden','true');document.getElementById('panelBackdrop').hidden=true;">Close</button>
+  </aside>
+
+  <!-- Achievements Panel -->
+  <aside id="achievementsPanel" class="game-panel settings-panel wide-panel" aria-hidden="true">
+    <h2>Achievements</h2>
+    <div id="achievementsPanelContent"></div>
+    <button class="primary panel-close-btn" onclick="this.closest('.game-panel').classList.remove('open');this.closest('.game-panel').setAttribute('aria-hidden','true');document.getElementById('panelBackdrop').hidden=true;">Close</button>
+  </aside>
+
+  <!-- Challenge Panel -->
+  <aside id="challengePanel" class="game-panel settings-panel" aria-hidden="true">
+    <h2>Challenges</h2>
+    <div id="challengePanelContent"></div>
+    <button class="primary panel-close-btn" onclick="this.closest('.game-panel').classList.remove('open');this.closest('.game-panel').setAttribute('aria-hidden','true');document.getElementById('panelBackdrop').hidden=true;">Close</button>
+  </aside>
+
+  <!-- Session Complete Modal -->
+  <aside id="sessionCompleteModal" class="game-panel settings-panel" aria-hidden="true"></aside>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
 </body>
 </html>
